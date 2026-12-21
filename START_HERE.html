@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Grow Zambia Agenda — Setup guide</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+<style>body{font-family:Arial,sans-serif;max-width:1000px;padding:24px 32px;background:#fafaf7;color:#243029}h1,h2,h3{color:#1b5139}h2{border-bottom:2px solid #d8e2da;padding-bottom:6px}table{width:100%;border-collapse:collapse}td,th{padding:8px;border:1px solid #cdd7ce;text-align:left}th{background:#e3eee6}a{color:#156b47}li{margin:6px 0}header#title-block-header{display:none}</style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Grow Zambia Agenda — Setup guide</h1>
+</header>
+<h1 id="grow-zambia-agenda--your-own-updating-platform">Grow Zambia
+Agenda — your own updating platform</h1>
+<p>This is the complete website source, including its original data and
+map boundaries. You own the hosting account, administrator password and
+database. No connection to ChatGPT or the previous hosted dashboard is
+required.</p>
+<h2 id="1-try-it-on-your-windows-computer-first">1. Try it on your
+Windows computer first</h2>
+<ol type="1">
+<li>Install Node.js 22.13 or later from <a
+href="https://nodejs.org/">https://nodejs.org/</a> (use a supported LTS
+version).</li>
+<li>Extract the ZIP to a normal folder, e.g. Documents/Grow_Zambia.</li>
+<li>Double-click START_WINDOWS.bat. On the first run it opens the .env
+settings in Notepad. Set ADMIN_PASSWORD to a new private password of at
+least 12 characters. Keep or change ADMIN_EMAIL (pre-filled with <a
+href="mailto:zamstats26@gmail.com">zamstats26@gmail.com</a>). Save and
+close Notepad.</li>
+<li>Run START_WINDOWS.bat again. Leave the command window open.</li>
+<li>Open <a href="http://127.0.0.1:3000/">http://127.0.0.1:3000/</a> for
+the viewer.</li>
+<li>Open <a
+href="http://127.0.0.1:3000/admin">http://127.0.0.1:3000/admin</a> for
+the updating officer. Sign in using the email and password you set.</li>
+<li>Stop the server with Ctrl+C in its command window. The records
+remain in data/grow-zambia.sqlite3. The local URL works only on the
+running computer.</li>
+</ol>
+<p>Mac/Linux: copy .env.example to .env, edit it privately, then run npm
+start in the project directory.</p>
+<h2 id="2-publish-it-on-your-own-internet-hosting-account">2. Publish it
+on your own internet hosting account</h2>
+<p>Recommended example: GitHub + Render. A Node server with a persistent
+writable disk is required; a static-only website host cannot run the
+updating platform. You decide whether to pay for hosting. This package
+does not create or purchase hosting.</p>
+<h3 id="a-upload-source-to-github">A. Upload source to GitHub</h3>
+<ol type="1">
+<li>Sign in at <a href="https://github.com">https://github.com</a>.
+Choose New repository.</li>
+<li>Name it grow-zambia-agenda; choose Private.</li>
+<li>Create the repository. On its page choose Add file &gt; Upload
+files. For an empty repository, choose the link to upload an existing
+file.</li>
+<li>Upload the extracted project's contents (not the ZIP), including the
+public folder, server.mjs, package.json, package-lock.json, README.md
+and .env.example. Keep the public folder structure. Include .gitignore.
+Do NOT upload the private .env file or data/ folder. GitHub Desktop is
+an alternative if the browser upload does not preserve folders.</li>
+<li>Commit the files. The repository contains the software, not the live
+database.</li>
+</ol>
+<h3 id="b-connect-the-repository-to-render">B. Connect the repository to
+Render</h3>
+<ol type="1">
+<li>Sign in at <a
+href="https://dashboard.render.com">https://dashboard.render.com</a>.
+Choose New &gt; Web Service, connect GitHub and select
+grow-zambia-agenda.</li>
+<li>Choose Node as runtime. Use a supported Node.js version 22.13 or
+later, preferably 24 LTS (set NODE_VERSION=24 if needed).</li>
+<li>Build command: npm ci</li>
+<li>Start command: npm start</li>
+<li>Choose a service plan that supports a persistent disk. Review costs
+before creating the service.</li>
+<li>Under the service's Environment settings add the following variables
+(never commit the password to GitHub):</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ADMIN_EMAIL</td>
+<td>Your chosen admin email, e.g. <a
+href="mailto:zamstats26@gmail.com">zamstats26@gmail.com</a></td>
+</tr>
+<tr class="even">
+<td>ADMIN_PASSWORD</td>
+<td>Your own private password (12+ characters)</td>
+</tr>
+<tr class="odd">
+<td>GROW_HOST</td>
+<td>0.0.0.0</td>
+</tr>
+<tr class="even">
+<td>GROW_SECURE_COOKIE</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>GROW_DB</td>
+<td>/var/data/grow-zambia.sqlite3</td>
+</tr>
+<tr class="even">
+<td>PUBLIC_ORIGIN</td>
+<td>The exact HTTPS address Render assigns, e.g. <a
+href="https://YOUR-SERVICE.onrender.com">https://YOUR-SERVICE.onrender.com</a>
+(no /admin or trailing slash)</td>
+</tr>
+</tbody>
+</table>
+<p>Render sets PORT automatically. If the exact public URL is not
+available until creation, set PUBLIC_ORIGIN initially to the expected
+HTTPS service address, then correct it to the actual assigned URL and
+redeploy before signing in.</p>
+<ol start="7" type="1">
+<li>Attach a persistent disk with mount path /var/data. On Render a
+persistent disk requires a paid service. This is essential: normal
+temporary storage can lose updates during a restart/redeploy.</li>
+<li>Deploy. Wait for a successful deployment and the service URL. Open
+the public URL and the same URL with /admin appended. If you cannot sign
+in, verify PUBLIC_ORIGIN exactly matches your public address and cookies
+are enabled.</li>
+</ol>
+<p>Official documentation:</p>
+<ul>
+<li><a
+href="https://render.com/docs/git-provider">https://render.com/docs/git-provider</a></li>
+<li><a
+href="https://render.com/docs/configure-environment-variables">https://render.com/docs/configure-environment-variables</a></li>
+<li><a
+href="https://render.com/docs/disks">https://render.com/docs/disks</a></li>
+</ul>
+<h3 id="c-share-with-colleagues">C. Share with colleagues</h3>
+<p>Open /admin and copy the Dashboard sharing link. Share only the
+public URL ending in /. Users can view without a password; they cannot
+publish. Keep administrator credentials private. Any published
+information is accessible to users of the public link, so publish only
+data authorised for public release.</p>
+<h2 id="3-update-data-each-reporting-period">3. Update data (each
+reporting period)</h2>
+<ol type="1">
+<li>Sign in at /admin.</li>
+<li>Select the indicator and fill all reporting details. Set the date
+consistently, e.g. last day of the reported month. Use the same
+reporting basis when comparing across time.</li>
+<li>For maize, soya beans and wheat, click Download full district
+template. Enter values in Excel. These templates contain every district
+and the crop's available measures; enter verified values only. For
+sugar, beef exports, electricity, tourism and copper download the
+national trend template. These indicators do not have geographic maps.
+Beef trader rows can be added using level=trader (trader name in
+district column).</li>
+<li>Save as CSV UTF-8. Use a comma-separated file; do not add titles
+above the header or thousands separators in numeric cells. Blank =
+missing; zero = confirmed zero.</li>
+<li>Upload the CSV or paste the data into the box. Click Validate &amp;
+preview. For crops, review the count of provinces and districts and
+check the national total/reconciliation warnings.</li>
+<li>Click Publish validated release. The new figures will appear to
+users within 15 seconds when viewing the latest reporting release.</li>
+<li>Add another period by repeating these steps. The graph uses
+comparable periods. On a non-crop indicator, choose the matching
+reporting basis in the viewer; e.g. Month for monthly observations.
+Copper and beef have the original supplied monthly series as well.</li>
+<li>For corrections, load the original or a previous database release,
+keep the reporting date and basis, correct and republish. Newest version
+wins for a matching period, and older versions remain in the release
+list.</li>
+</ol>
+<p>Each release contains all data for one indicator and one reporting
+period. It does NOT silently combine old and new geographic data.
+Include the full set of figures available for the period, including
+unchanged figures if making a correction. Where a district is not
+reported it is shown as unavailable. Reported national/provincial totals
+take precedence; incomplete computed sums are clearly marked. Only crop
+indicators use geographical data.</p>
+<h2 id="4-back-up-and-maintain">4. Back up and maintain</h2>
+<ul>
+<li>The live database is SQLite. Back it up regularly using an SQLite
+online backup tool, or stop the server before copying the entire
+database directory; retain backups privately. Copying a live .sqlite3
+file alone may miss writes in the WAL file. On Render also review its
+disk snapshot and backup arrangements. Never store the DB in the GitHub
+repository.</li>
+<li>Keep the hosting service on one instance with its persistent disk;
+this SQLite deployment is not designed for multiple server
+replicas.</li>
+<li>To change the administrator password, change the private environment
+variable and restart/redeploy; old login sessions stop working.</li>
+<li>Your previous starting figures are included unchanged from the
+existing dashboard, except that selected-operation/factory-only sugar
+and copper figures are not shown as national trends. Sugar has no
+national value in the original dataset; electricity and tourism each
+start with one national observation. Upload additional verified historic
+data if needed.</li>
+<li>Test the app locally before sharing. Run npm test for automated
+server/database tests. No actual test data are included in the delivered
+package.</li>
+</ul>
+<h2 id="project-files">Project files</h2>
+<p>server.mjs — web server, login and database API public/viewer.html,
+viewer.js — public dashboard public/admin.html, admin.js — updating
+officer interface public/common.js — validation, calculations and
+measures public/baseline.json — original figures, boundaries and monthly
+history public/guide.html — user guide shown in dashboard public/ui.css
+— website design test.mjs — automatic server tests .env.example —
+administrator settings template (no real password) START_WINDOWS.bat —
+Windows local startup</p>
+</body>
+</html>
