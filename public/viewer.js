@@ -1,8 +1,8 @@
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let selected=0,releases=[],active=null,province='',district='',metric='value',lastSig='',loading=0;
+let selected=0,releases=[],active=null,province='',district='',metric='value',lastSig='',loading=0,view='map';
 $('indicators').innerHTML=BASE.indicators.map((d,i)=>'<button class="indicator" aria-pressed="'+(i===0)+'" onclick="choose('+i+')"><img alt="" src="'+BASE.pictures[i]+'"><b>'+esc(d.name)+'</b></button>').join('');
 $('prov-filter').innerHTML='<option value="">All provinces</option>'+provinces.map(p=>'<option value="'+p.code+'">'+esc(p.name)+'</option>').join('');
-function choose(i){selected=i;$('trend-basis').value=(i===4||i===7?'Month':baseRelease(i).basis);province=district='';metric='value';$('prov-filter').value='';$('map-mode').value='province';$('geo-search').value='';$('indicators').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));releases=[baseRelease(i),...extraReleases(i)];active=releases[0];lastSig='';setOptions();paint();sync(true)}
+function choose(i){selected=i;view=i<3?'map':'trend';$('trend-basis').value=(i===4||i===7?'Month':baseRelease(i).basis);province=district='';metric='value';$('prov-filter').value='';$('map-mode').value='province';$('geo-search').value='';$('indicators').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));releases=[baseRelease(i),...extraReleases(i)];active=releases[0];lastSig='';setOptions();paint();sync(true)}
 function setOptions(){const previous=active?.id;$('release').innerHTML=releases.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.period)+(r.original?' (original)': ' · '+esc(r.status))+'</option>').join('');active=releases.find(r=>String(r.id)===String(previous))||releases[0];$('release').value=active.id;$('metric').innerHTML=metricDefs(selected).map(m=>'<option value="'+m.key+'">'+esc(m.label+' ('+m.unit+')')+'</option>').join('');$('metric').value=metric}
 async function sync(force=false){const i=selected,token=++loading;try{let r=await fetch('/api/data?indicator='+i,{cache:'no-store'});if(!r.ok)throw Error();let j=await r.json();if(token!==loading||i!==selected)return;let sig=JSON.stringify(j.releases.map(x=>x.id));let prevLatest=releases[0]?.id,wasLatest=String(active?.id)===String(prevLatest);if(force||sig!==lastSig){lastSig=sig;let prev=active?.id;releases=[...j.releases,baseRelease(i),...extraReleases(i)].sort((a,b)=>{const key=r=>r.period_end||(r.original&&i<3?'2026-06-30':'');return key(b).localeCompare(key(a))||(Number(b.id)||0)-(Number(a.id)||0)});active=(wasLatest||!prev)?releases[0]:releases.find(x=>String(x.id)===String(prev))||releases[0];if(i>2&&wasLatest&&(!active.original||(i!==4&&i!==7)))$('trend-basis').value=active.basis;setOptions();paint()}$('connection').textContent='Connected to shared database · '+(j.releases.length?'Latest releases available':'Original dashboard figures')+' · checks every 15 seconds'}catch(e){if(token===loading)$('connection').textContent='Connection unavailable · showing last loaded figures'}}
 function releaseChanged(){active=releases.find(r=>String(r.id)===$('release').value)||releases[0];paint()}
@@ -11,13 +11,24 @@ function setProvince(p){province=p;district='';$('prov-filter').value=p;$('map-m
 function changeMode(){if($('map-mode').value==='province'){province=district='';$('prov-filter').value=''}paint()}
 function resetMap(){province=district='';$('map-mode').value='province';$('prov-filter').value='';paint()}
 function valueLabel(a){return a.value==null?'Not available':nf(a.value)+(a.partial?' (partial)':'')}
+function setView(next){
+ const available={map:selected<3,table:selected<3,trend:true,detail:selected===4||selected===7};
+ view=available[next]?next:(selected<3?'map':'trend');
+ for(const [key,id] of Object.entries({map:'geographic-map',table:'geographic-table',trend:'trend-view',detail:'more-detail'})){
+  $('tab-'+key).classList.toggle('hide',!available[key]);
+  $('tab-'+key).setAttribute('aria-pressed',String(view===key));
+  $(id).classList.toggle('hide',view!==key);
+ }
+ // Show map-specific filters only for the geographical views; retain selection for trends.
+ for(const id of ['map-control','province-control'])$(id).classList.toggle('hide',selected>=3);
+}
 function paint(){if(!active)return;metric=currentMetric();const d=BASE.indicators[selected],national=summarize(active,'value','national'),pct=national.value==null||national.partial?null:national.value/d.target*100;
- $('summary').innerHTML='<div><div class="kicker">National figure</div><h2>'+esc(d.name)+'</h2><div class="value">'+esc(valueLabel(national))+'</div><small>'+esc(d.unit+' · '+active.period)+'</small></div><div><div class="kicker">Agenda target</div><div class="value">'+nf(d.target)+'</div><small>'+esc(d.unit)+'</small></div><div><div class="kicker">Share of target</div><div class="value">'+(pct==null?'Not available':pct.toFixed(1)+'%')+'</div><div class="track"><i style="width:'+Math.min(100,pct??0)+'%"></i></div><small>'+esc(national.partial?'Incomplete coverage; target share not calculated':active.status)+'</small></div>';
+ $('summary').innerHTML='<div><div class="kicker">National figure · '+esc(d.name)+'</div><div class="value">'+esc(valueLabel(national))+'</div><small>'+esc(d.unit+' · '+active.period)+'</small></div><div><div class="kicker">Agenda target</div><div class="value">'+nf(d.target)+'</div><small>'+esc(d.unit)+'</small></div><div><div class="kicker">Share of target</div><div class="value">'+(pct==null?'Not available':pct.toFixed(1)+'%')+'</div><div class="track"><i style="width:'+Math.min(100,pct??0)+'%"></i></div><small>'+esc(national.partial?'Incomplete coverage; target share not calculated':active.status)+'</small></div>';
  $('report-meta').innerHTML='<b>'+esc(active.period)+'</b> · '+esc(active.basis+' · '+active.status)+' · Source: '+esc(active.source)+(active.source_url?.startsWith('https://')?' · <a target="_blank" rel="noopener" href="'+esc(active.source_url)+'">Source link</a>':'')+(active.published_at?' · Published '+esc(active.published_at.slice(0,10)):'');
  const geographic=selected<3;
- for(const id of ['map-control','province-control','geographic-map','geographic-table'])$(id).classList.toggle('hide',!geographic);
+ 
  $('trend-control').classList.toggle('hide',geographic);
- if(geographic){paintMap();paintTable()}paintTrend();paintHistory();paintDetail()
+ if(geographic){paintMap();paintTable()}paintTrend();paintHistory();paintDetail();setView(view)
 }
 function areas(){const mode=$('map-mode').value;return mode==='province'?provinces.map(p=>({code:p.code,name:p.name,province:p.code,feature:p.feature,level:'province',s:summarize(active,metric,'province',p.code)})):districtList.filter(d=>!province||d.province===province).map(d=>({...d,level:'district',s:summarize(active,metric,'district',d.province,d.code)}))}
 function featuresBounds(list){let x1=1000,x2=-1000,y1=1000,y2=-1000;for(const a of list){for(const poly of (a.feature.geometry.type==='Polygon'?[a.feature.geometry.coordinates]:a.feature.geometry.coordinates)){for(const ring of poly)for(const [x,y] of ring){x1=Math.min(x1,x);x2=Math.max(x2,x);y1=Math.min(y1,y);y2=Math.max(y2,y)}}}return [x1,x2,y1,y2]}
